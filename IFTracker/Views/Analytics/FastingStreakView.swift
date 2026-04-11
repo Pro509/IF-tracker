@@ -259,7 +259,7 @@ extension Array {
 
     let sessions = (try? container.mainContext.fetch(FetchDescriptor<FastingSession>())) ?? []
 
-    ZStack {
+    return ZStack {
         Color.appBackground.ignoresSafeArea()
         FastingStreakView(sessions: sessions)
             .padding(20)

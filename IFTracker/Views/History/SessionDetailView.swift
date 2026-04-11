@@ -290,7 +290,7 @@ private struct StageTimelineDot: View {
     )
     container.mainContext.insert(session)
 
-    NavigationStack {
+    return NavigationStack {
         SessionDetailView(session: session)
     }
     .modelContainer(container)

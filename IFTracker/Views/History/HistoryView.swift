@@ -123,7 +123,7 @@ struct HistoryView: View {
         container.mainContext.insert(session)
     }
 
-    HistoryView()
+    return HistoryView()
         .modelContainer(container)
         .preferredColorScheme(.dark)
 }

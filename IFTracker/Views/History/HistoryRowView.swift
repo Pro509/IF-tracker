@@ -125,7 +125,7 @@ struct HistoryRowView: View {
     container.mainContext.insert(completed)
     container.mainContext.insert(partial)
 
-    ZStack {
+    return ZStack {
         Color.appBackground.ignoresSafeArea()
         VStack(spacing: 12) {
             HistoryRowView(session: completed)

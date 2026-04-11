@@ -13,7 +13,7 @@ final class NotificationManager {
 
     // MARK: - Shared instance
 
-    nonisolated(unsafe) static let shared = NotificationManager()
+    static let shared = NotificationManager()
 
     // MARK: - Notification identifier constants
 

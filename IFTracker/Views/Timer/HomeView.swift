@@ -268,7 +268,7 @@ struct HomeView: View {
     settings.hasCompletedOnboarding = true
     container.mainContext.insert(settings)
 
-    HomeView()
+    return HomeView()
         .modelContainer(container)
         .environment(TimerViewModel())
         .preferredColorScheme(.dark)
@@ -284,7 +284,7 @@ struct HomeView: View {
     let vm = TimerViewModel()
     vm.loadActiveSession(context: container.mainContext)
 
-    HomeView()
+    return HomeView()
         .modelContainer(container)
         .environment(vm)
         .preferredColorScheme(.dark)

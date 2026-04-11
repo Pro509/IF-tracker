@@ -75,6 +75,6 @@ struct OnboardingView: View {
     )
     let settings = UserSettings.defaultSettings()
     container.mainContext.insert(settings)
-    OnboardingView(settings: settings)
+    return OnboardingView(settings: settings)
         .modelContainer(container)
 }

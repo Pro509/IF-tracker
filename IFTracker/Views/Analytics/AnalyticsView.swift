@@ -252,7 +252,7 @@ private struct CompletionStatRow: View {
         container.mainContext.insert(session)
     }
 
-    AnalyticsView()
+    return AnalyticsView()
         .modelContainer(container)
         .preferredColorScheme(.dark)
 }

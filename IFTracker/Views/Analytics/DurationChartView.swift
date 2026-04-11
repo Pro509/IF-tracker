@@ -221,7 +221,7 @@ private struct LegendDot: View {
     let sessions = (try? container.mainContext.fetch(FetchDescriptor<FastingSession>())) ?? []
     let vm = AnalyticsViewModel()
 
-    ZStack {
+    return ZStack {
         Color.appBackground.ignoresSafeArea()
         DurationChartView(sessions: sessions, targetDuration: 16 * 3600, viewModel: vm)
             .padding(20)
