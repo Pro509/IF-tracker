@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IF Tracker – Low-Fi Wireframes</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #1a1a1a;
+    color: #ccc;
+    padding: 32px 24px 64px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 48px;
+  }
+
+  /* Screen nav tabs */
+  .nav {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .nav button {
+    background: #2a2a2a;
+    border: 1px solid #444;
+    color: #bbb;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .nav button.active {
+    background: #5a1f9a;
+    border-color: #7c3dc9;
+    color: #fff;
+  }
+  .nav button:hover:not(.active) {
+    border-color: #666;
+    color: #fff;
+  }
+
+  /* Phone grid */
+  .screen-grid {
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .screen-block {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .screen-block.visible { display: flex; }
+
+  .screen-label {
+    color: #888;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+
+  /* iPhone shell */
+  .phone {
+    width: 320px;
+    background: #111;
+    border-radius: 44px;
+    border: 2px solid #3a3a3a;
+    box-shadow: 0 0 0 1px #222, 0 24px 60px rgba(0,0,0,0.7);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Status bar */
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .status-bar .notch {
+    width: 80px;
+    height: 22px;
+    background: #111;
+    border-radius: 11px;
+    border: 2px solid #2a2a2a;
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .status-icons { display: flex; gap: 4px; align-items: center; }
+  .status-icons span { font-size: 10px; }
+
+  /* Nav bar inside phone */
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 20px 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e0e0;
+    min-height: 36px;
+  }
+  .nav-bar .title { font-size: 16px; font-weight: 700; color: #fff; }
+  .nav-bar .btn {
+    font-size: 13px;
+    color: #a070e0;
+    font-weight: 600;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+  .nav-bar .btn.red { color: #ff5a5a; }
+
+  /* Screen content area */
+  .screen-content {
+    min-height: 520px;
+    padding: 0 0 80px; /* space for tab bar */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  /* Wireframe primitives */
+  .box {
+    background: #252525;
+    border: 1px dashed #444;
+    border-radius: 4px;
+  }
+  .box-solid {
+    background: #2e2e2e;
+    border: 1px solid #3a3a3a;
+    border-radius: 12px;
+  }
+  .line {
+    background: #333;
+    border-radius: 2px;
+  }
+
+  /* ── SHARED COMPONENTS ─────────────────────────────── */
+
+  /* Tab bar */
+  .tab-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 72px;
+    background: #1c1c1e;
+    border-top: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 12px 10px;
+  }
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    flex: 1;
+    opacity: 0.4;
+    font-size: 9px;
+    color: #aaa;
+  }
+  .tab-item.active { opacity: 1; color: #a070e0; }
+  .tab-icon {
+    width: 24px;
+    height: 24px;
+    background: #333;
+    border-radius: 6px;
+  }
+  .tab-item.active .tab-icon { background: #5a1f9a; }
+
+  /* ── RING ─────────────────────────────────────────── */
+  .ring-wrap {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 20px auto 0;
+    flex-shrink: 0;
+  }
+  .ring-bg {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 14px solid #2a2a2a;
+  }
+  .ring-progress {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 14px solid transparent;
+    /* simulated arc — CSS conic-gradient */
+  }
+  .ring-center {
+    position: absolute;
+    inset: 14px;
+    border-radius: 50%;
+    background: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .ring-time {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+  .ring-pct {
+    font-size: 13px;
+    color: #888;
+  }
+  .ring-stage-pill {
+    font-size: 10px;
+    color: #b07ae0;
+    background: rgba(90,31,154,0.25);
+    border: 1px solid rgba(90,31,154,0.4);
+    border-radius: 10px;
+    padding: 2px 8px;
+    margin-top: 3px;
+  }
+
+  /* ── STAGE CARD ───────────────────────────────────── */
+  .stage-card {
+    width: calc(100% - 32px);
+    background: #252525;
+    border: 1px solid #3a3a3a;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin: 16px 16px 0;
+  }
+  .stage-card-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .stage-icon-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(176,122,224,0.2);
+    border: 1px solid rgba(176,122,224,0.3);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .stage-text { flex: 1; }
+  .stage-name { font-size: 14px; font-weight: 700; color: #fff; }
+  .stage-desc { font-size: 11px; color: #777; margin-top: 2px; }
+  .stage-chevron { font-size: 12px; color: #555; }
+  .stage-divider { height: 1px; background: #333; margin: 10px 0; }
+  .stage-next { font-size: 11px; color: #888; }
+  .stage-next span { color: #b07ae0; }
+
+  /* ── TIME LABELS ──────────────────────────────────── */
+  .time-labels {
+    width: calc(100% - 32px);
+    margin: 12px 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .time-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #666;
+  }
+  .time-row .prefix { color: #555; }
+  .time-row .value { color: #aaa; font-weight: 600; }
+
+  /* ── CTA BUTTON ───────────────────────────────────── */
+  .cta-button {
+    width: calc(100% - 32px);
+    margin: 0 16px;
+    background: #5a1f9a;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    cursor: pointer;
+  }
+  .cta-secondary {
+    background: transparent;
+    border: 1px solid #444;
+    color: #aaa;
+  }
+
+  /* ── SHEET OVERLAY ────────────────────────────────── */
+  .sheet-overlay {
+    position: absolute;
+    bottom: 72px;
+    left: 0;
+    right: 0;
+    background: #1c1c1e;
+    border-top: 1px solid #333;
+    border-radius: 20px 20px 0 0;
+    padding: 8px 16px 20px;
+  }
+  .sheet-handle {
+    width: 36px;
+    height: 4px;
+    background: #444;
+    border-radius: 2px;
+    margin: 6px auto 14px;
+  }
+  .sheet-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ccc;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .control-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+  }
+  .cc-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .cc-text { flex: 1; }
+  .cc-title { font-size: 14px; font-weight: 700; color: #fff; }
+  .cc-sub { font-size: 11px; color: #666; margin-top: 1px; }
+  .cc-arrow { font-size: 11px; color: #444; }
+
+  /* ── START FAST SHEET ─────────────────────────────── */
+  .sf-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .sf-row {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .sf-field {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #ccc;
+  }
+  .sf-field .val { color: #fff; font-weight: 600; }
+  .chip-row { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .chip {
+    background: #333;
+    border: 1px solid #444;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: #aaa;
+  }
+  .chip.selected {
+    background: #5a1f9a;
+    border-color: #7c3dc9;
+    color: #fff;
+  }
+  .end-preview {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .end-preview .lbl { font-size: 10px; color: #666; }
+  .end-preview .tm  { font-size: 14px; font-weight: 700; color: #fff; }
+
+  /* ── IDLE RING ────────────────────────────────────── */
+  .idle-ring {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 14px dashed #2a2a2a;
+    margin: 28px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .idle-icon { font-size: 36px; color: #404080; }
+  .idle-text { font-size: 13px; color: #555; text-align: center; }
+
+  .last-fast {
+    font-size: 11px;
+    color: #555;
+    margin: 14px 0 20px;
+    text-align: center;
+  }
+
+  /* annotation */
+  .annotation {
+    width: 320px;
+    background: #222;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 11px;
+    color: #888;
+    line-height: 1.6;
+  }
+  .annotation strong { color: #bbb; }
+  .annotation ul { padding-left: 14px; margin-top: 4px; }
+
+  /* section header inside phone */
+  .section-header {
+    width: 100%;
+    padding: 12px 16px 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* spacer */
+  .sp { flex: 1; }
+</style>
+</head>
+<body>
+
+<h1>IF Tracker — Main Timer Screen</h1>
+<p class="subtitle">Low-fidelity wireframes · 4 key states</p>
+
+<nav class="nav">
+  <button class="active" onclick="show('idle')">1 · Home (Idle)</button>
+  <button onclick="show('active')">2 · Home (Active Fast)</button>
+  <button onclick="show('stop')">3 · Stop Fast Sheet</button>
+  <button onclick="show('start')">4 · Start Fast Sheet</button>
+</nav>
+
+<div class="screen-grid">
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- SCREEN 1 – IDLE (no active fast)                -->
+  <!-- ════════════════════════════════════════════════ -->
+  <div class="screen-block visible" id="screen-idle">
+
+    <span class="screen-label">Home — No Active Fast</span>
+
+    <div class="phone">
+      <!-- Status bar -->
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="notch"></div>
+        <div class="status-icons"><span>●●●</span><span>WiFi</span><span>100%</span></div>
+      </div>
+
+      <!-- Nav bar -->
+      <div class="nav-bar">
+        <span></span>
+        <span class="title">IF Tracker</span>
+        <span></span>
+      </div>
+
+      <div class="screen-content">
+
+        <!-- Idle ring -->
+        <div class="idle-ring">
+          <div class="idle-icon">◯</div>
+          <div class="idle-text">Start Your<br>Fast</div>
+        </div>
+
+        <!-- Last fast summary -->
+        <div class="last-fast">Last fast: 16h 2m · 2 days ago</div>
+
+        <div class="sp"></div>
+
+        <!-- Start Fast CTA -->
+        <div style="width:calc(100% - 32px); margin: 0 16px 16px;" class="cta-button">
+          ▶ Start Fast
+        </div>
+
+        <!-- Goal strip -->
+        <div style="width:calc(100% - 32px); margin: 0 16px 16px; background:#252525; border:1px solid #333; border-radius:12px; padding:8px 12px; display:flex; justify-content:space-between; font-size:11px;">
+          <span style="color:#666;">Goal: <span style="color:#b07ae0;font-weight:600;">16h</span></span>
+          <span style="color:#666;">Streak: <span style="color:#fff;font-weight:600;">3 days 🔥</span></span>
+        </div>
+
+        <!-- Tab bar -->
+        <div class="tab-bar">
+          <div class="tab-item active">
+            <div class="tab-icon"></div>
+            <span>Timer</span>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon"></div>
+            <span>History</span>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon"></div>
+            <span>Analytics</span>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon"></div>
+            <span>Settings</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="annotation">
+      <strong>Screen: Home — Idle</strong>
+      <ul>
+        <li>Dashed empty ring signals "ready to start"</li>
+        <li>Last fast shown as context/motivation</li>
+        <li>"Start Fast" → opens Start Fast Sheet</li>
+        <li>Goal & streak strip = at-a-glance stats</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- SCREEN 2 – ACTIVE FAST                          -->
+  <!-- ════════════════════════════════════════════════ -->
+  <div class="screen-block" id="screen-active">
+
+    <span class="screen-label">Home — Active Fast (Autophagy Stage)</span>
+
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="notch"></div>
+        <div class="status-icons"><span>●●●</span><span>WiFi</span><span>100%</span></div>
+      </div>
+
+      <div class="nav-bar">
+        <span></span>
+        <span class="title">Fasting…</span>
+        <button class="btn red">Stop</button>
+      </div>
+
+      <div class="screen-content">
+
+        <!-- Progress ring -->
+        <div class="ring-wrap">
+          <div class="ring-bg"></div>
+          <!-- Simulated arc at 89% using conic-gradient -->
+          <div style="
+            position:absolute; inset:0; border-radius:50%;
+            background: conic-gradient(
+              #9B59B6 0deg,
+              #7c3dc9 320deg,
+              transparent 320deg
+            );
+            mask: radial-gradient(transparent 57px, black 58px);
+            -webkit-mask: radial-gradient(transparent 57px, black 58px);
+          "></div>
+          <div class="ring-center">
+            <div class="ring-time">14h 23m</div>
+            <div class="ring-pct">89%</div>
+            <div class="ring-stage-pill">↻ Autophagy</div>
+          </div>
+        </div>
+
+        <!-- Stage card -->
+        <div class="stage-card">
+          <div class="stage-card-row">
+            <div class="stage-icon-circle">↻</div>
+            <div class="stage-text">
+              <div class="stage-name">Autophagy</div>
+              <div class="stage-desc">Cellular recycling activated</div>
+            </div>
+            <div class="stage-chevron">›</div>
+          </div>
+          <div class="stage-divider"></div>
+          <div class="stage-next">Next: <span>Deep Ketosis</span> in <span>9h 37m</span></div>
+        </div>
+
+        <!-- Start / Goal timestamps -->
+        <div class="time-labels">
+          <div class="time-row">
+            <span class="prefix">▶ Started:</span>
+            <span class="value">Yesterday, 8:00 PM</span>
+          </div>
+          <div class="time-row">
+            <span class="prefix">⚑ Goal:</span>
+            <span class="value">Today, 12:00 PM</span>
+          </div>
+        </div>
+
+        <!-- Tab bar -->
+        <div class="tab-bar">
+          <div class="tab-item active">
+            <div class="tab-icon"></div>
+            <span>Timer</span>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon"></div>
+            <span>History</span>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon"></div>
+            <span>Analytics</span>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon"></div>
+            <span>Settings</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="annotation">
+      <strong>Screen: Home — Active Fast</strong>
+      <ul>
+        <li>Ring fills clockwise as % of goal completes</li>
+        <li>Ring color matches current stage (purple = Autophagy)</li>
+        <li>Stage card tappable → full stage detail sheet</li>
+        <li>"Next milestone" keeps user motivated</li>
+        <li>"Stop" in nav bar → Stop Fast Sheet</li>
+        <li>Timer updates live every second (survives app kill)</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- SCREEN 3 – STOP FAST SHEET                      -->
+  <!-- ════════════════════════════════════════════════ -->
+  <div class="screen-block" id="screen-stop">
+
+    <span class="screen-label">Stop Fast — Control Sheet</span>
+
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="notch"></div>
+        <div class="status-icons"><span>●●●</span><span>WiFi</span><span>100%</span></div>
+      </div>
+
+      <div class="nav-bar">
+        <span></span>
+        <span class="title">Fasting…</span>
+        <button class="btn red">Stop</button>
+      </div>
+
+      <div class="screen-content">
+
+        <!-- Dimmed active screen behind sheet -->
+        <div class="ring-wrap" style="opacity:0.3;">
+          <div class="ring-bg"></div>
+          <div style="
+            position:absolute; inset:0; border-radius:50%;
+            background: conic-gradient(#9B59B6 0deg,#7c3dc9 320deg,transparent 320deg);
+            mask: radial-gradient(transparent 57px, black 58px);
+            -webkit-mask: radial-gradient(transparent 57px, black 58px);
+          "></div>
+          <div class="ring-center">
+            <div class="ring-time">14h 23m</div>
+            <div class="ring-pct">89%</div>
+          </div>
+        </div>
+
+        <!-- Sheet overlay -->
+        <div class="sheet-overlay">
+          <div class="sheet-handle"></div>
+          <div class="sheet-title">What would you like to do?</div>
+
+          <!-- End Fast -->
+          <div class="control-card" style="border-color:#27ae6055;">
+            <div class="cc-icon" style="background:rgba(39,174,96,0.15);">✓</div>
+            <div class="cc-text">
+              <div class="cc-title">End Fast</div>
+              <div class="cc-sub">Save this session to your history</div>
+            </div>
+            <div class="cc-arrow">›</div>
+          </div>
+
+          <!-- Cancel Fast -->
+          <div class="control-card" style="border-color:#e74c3c55;">
+            <div class="cc-icon" style="background:rgba(231,76,60,0.15);">🗑</div>
+            <div class="cc-text">
+              <div class="cc-title">Cancel Fast</div>
+              <div class="cc-sub">Delete with no record</div>
+            </div>
+            <div class="cc-arrow">›</div>
+          </div>
+
+          <!-- Keep Going -->
+          <div class="control-card" style="border-color:#3498db55;">
+            <div class="cc-icon" style="background:rgba(52,152,219,0.15);">→</div>
+            <div class="cc-text">
+              <div class="cc-title">Keep Going</div>
+              <div class="cc-sub">Continue your fast</div>
+            </div>
+            <div class="cc-arrow">›</div>
+          </div>
+        </div>
+
+        <!-- Tab bar -->
+        <div class="tab-bar">
+          <div class="tab-item active">
+            <div class="tab-icon"></div>
+            <span>Timer</span>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon"></div>
+            <span>History</span>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon"></div>
+            <span>Analytics</span>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon"></div>
+            <span>Settings</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="annotation">
+      <strong>Screen: Stop Fast Sheet</strong>
+      <ul>
+        <li>"End Fast" → saves session, returns to idle</li>
+        <li>"Cancel Fast" → confirmation dialog first, then deletes</li>
+        <li>"Keep Going" → dismisses sheet, fast continues</li>
+        <li>Sheet slides up; background screen dimmed</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- SCREEN 4 – START FAST SHEET                     -->
+  <!-- ════════════════════════════════════════════════ -->
+  <div class="screen-block" id="screen-start">
+
+    <span class="screen-label">Start Fast — Setup Sheet</span>
+
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="notch"></div>
+        <div class="status-icons"><span>●●●</span><span>WiFi</span><span>100%</span></div>
+      </div>
+
+      <!-- Sheet nav bar -->
+      <div class="nav-bar">
+        <button class="btn">Cancel</button>
+        <span class="title" style="font-size:15px;">Start a Fast</span>
+        <span></span>
+      </div>
+
+      <div class="screen-content" style="padding:0 0 100px;">
+
+        <div style="width:100%; padding:12px 16px 0;">
+
+          <!-- Start Time -->
+          <div class="sf-label">Start Time</div>
+          <div class="sf-row">
+            <div class="sf-field">
+              <span>When did you start?</span>
+              <span class="val">Today, 8:00 PM ▾</span>
+            </div>
+          </div>
+
+          <!-- Goal Duration -->
+          <div class="sf-label">Fasting Goal</div>
+          <div class="sf-row">
+            <div class="sf-field"><span>Duration</span></div>
+            <div class="chip-row">
+              <div class="chip">14h</div>
+              <div class="chip selected">16h</div>
+              <div class="chip">18h</div>
+              <div class="chip">20h</div>
+              <div class="chip">24h</div>
+              <div class="chip">Custom</div>
+            </div>
+          </div>
+
+          <!-- End time preview -->
+          <div class="sf-label">Estimated End</div>
+          <div class="end-preview">
+            <div>
+              <div class="lbl">Your fast ends at</div>
+              <div class="tm">Tomorrow, 12:00 PM</div>
+            </div>
+            <span style="font-size:22px; color:#5a1f9a;">⚑</span>
+          </div>
+
+        </div>
+
+        <div class="sp"></div>
+
+        <!-- Pinned Start button -->
+        <div style="position:absolute; bottom:72px; left:0; right:0; padding:12px 16px; background:#1c1c1e; border-top:1px solid #2a2a2a;">
+          <div class="cta-button">Start Fast</div>
+        </div>
+
+        <!-- Tab bar -->
+        <div class="tab-bar">
+          <div class="tab-item active">
+            <div class="tab-icon"></div>
+            <span>Timer</span>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon"></div>
+            <span>History</span>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon"></div>
+            <span>Analytics</span>
+          </div>
+          <div class="tab-item">
+            <div class="tab-icon"></div>
+            <span>Settings</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="annotation">
+      <strong>Screen: Start Fast Sheet</strong>
+      <ul>
+        <li>Start time defaults to now; backdatable up to 24h</li>
+        <li>Goal chips: one-tap to select duration</li>
+        <li>End time preview updates live as user changes inputs</li>
+        <li>"Start Fast" → saves session, starts timer, schedules notifications</li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- /screen-grid -->
+
+
+<script>
+  function show(id) {
+    // Hide all screens
+    document.querySelectorAll('.screen-block').forEach(el => el.classList.remove('visible'));
+    // Deactivate all nav buttons
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+
+    // Show target
+    document.getElementById('screen-' + id).classList.add('visible');
+    // Activate clicked button
+    event.target.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
