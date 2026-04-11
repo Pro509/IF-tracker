@@ -238,7 +238,7 @@ private struct DataTypeRow: View {
     let settings = UserSettings.defaultSettings()
     container.mainContext.insert(settings)
 
-    return NavigationStack {
+    NavigationStack {
         HealthKitSettingsView(settings: settings)
     }
     .modelContainer(container)

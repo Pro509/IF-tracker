@@ -4,6 +4,7 @@
 // Glass-card bar chart showing fasting duration per day for the selected time range.
 
 import SwiftUI
+import SwiftData
 import Charts
 
 struct DurationChartView: View {
@@ -218,7 +219,7 @@ private struct LegendDot: View {
     let sessions = (try? container.mainContext.fetch(FetchDescriptor<FastingSession>())) ?? []
     let vm = AnalyticsViewModel()
 
-    return ZStack {
+    ZStack {
         Color.appBackground.ignoresSafeArea()
         DurationChartView(sessions: sessions, targetDuration: 16 * 3600, viewModel: vm)
             .padding(20)

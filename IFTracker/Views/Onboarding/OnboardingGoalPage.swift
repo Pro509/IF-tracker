@@ -14,7 +14,7 @@ struct OnboardingGoalPage: View {
 
     // MARK: - Goal options
 
-    private struct GoalOption: Identifiable {
+    fileprivate struct GoalOption: Identifiable {
         let id: Int         // hours
         let label: String
         let description: String

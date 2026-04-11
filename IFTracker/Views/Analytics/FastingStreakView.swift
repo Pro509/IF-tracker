@@ -4,6 +4,7 @@
 // Glass card showing current streak, longest streak, and a 5-week calendar grid.
 
 import SwiftUI
+import SwiftData
 
 struct FastingStreakView: View {
 
@@ -258,7 +259,7 @@ extension Array {
 
     let sessions = (try? container.mainContext.fetch(FetchDescriptor<FastingSession>())) ?? []
 
-    return ZStack {
+    ZStack {
         Color.appBackground.ignoresSafeArea()
         FastingStreakView(sessions: sessions)
             .padding(20)

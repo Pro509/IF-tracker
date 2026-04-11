@@ -4,6 +4,7 @@
 // A single row in the history list representing one fasting session.
 
 import SwiftUI
+import SwiftData
 
 struct HistoryRowView: View {
 
@@ -124,7 +125,7 @@ struct HistoryRowView: View {
     container.mainContext.insert(completed)
     container.mainContext.insert(partial)
 
-    return ZStack {
+    ZStack {
         Color.appBackground.ignoresSafeArea()
         VStack(spacing: 12) {
             HistoryRowView(session: completed)
