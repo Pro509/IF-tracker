@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 56;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -15,7 +15,6 @@
 		BF0000000000000000000006 /* Date+Fasting.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000006 /* Date+Fasting.swift */; };
 		BF0000000000000000000007 /* TimeInterval+Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000007 /* TimeInterval+Formatting.swift */; };
 		BF0000000000000000000008 /* Color+Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000008 /* Color+Theme.swift */; };
-		BF0000000000000000000009 /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000009 /* HealthKitManager.swift */; };
 		BF000000000000000000000A /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF000000000000000000000A /* NotificationManager.swift */; };
 		BF000000000000000000000B /* TimerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF000000000000000000000B /* TimerViewModel.swift */; };
 		BF000000000000000000000C /* HistoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF000000000000000000000C /* HistoryViewModel.swift */; };
@@ -23,7 +22,6 @@
 		BF000000000000000000000E /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF000000000000000000000E /* OnboardingView.swift */; };
 		BF000000000000000000000F /* OnboardingWelcomePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF000000000000000000000F /* OnboardingWelcomePage.swift */; };
 		BF0000000000000000000010 /* OnboardingGoalPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000010 /* OnboardingGoalPage.swift */; };
-		BF0000000000000000000011 /* OnboardingHealthPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000011 /* OnboardingHealthPage.swift */; };
 		BF0000000000000000000012 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000012 /* HomeView.swift */; };
 		BF0000000000000000000013 /* TimerRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000013 /* TimerRingView.swift */; };
 		BF0000000000000000000014 /* StageCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000014 /* StageCardView.swift */; };
@@ -36,10 +34,8 @@
 		BF000000000000000000001B /* DurationChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF000000000000000000001B /* DurationChartView.swift */; };
 		BF000000000000000000001C /* FastingStreakView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF000000000000000000001C /* FastingStreakView.swift */; };
 		BF000000000000000000001D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF000000000000000000001D /* SettingsView.swift */; };
-		BF000000000000000000001E /* HealthKitSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF000000000000000000001E /* HealthKitSettingsView.swift */; };
 		BF000000000000000000001F /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF000000000000000000001F /* SwiftUI.framework */; };
 		BF0000000000000000000020 /* SwiftData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000020 /* SwiftData.framework */; };
-		BF0000000000000000000021 /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000021 /* HealthKit.framework */; };
 		BF0000000000000000000022 /* Charts.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000022 /* Charts.framework */; };
 		BF0000000000000000000023 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF0000000000000000000023 /* UserNotifications.framework */; };
 /* End PBXBuildFile section */
@@ -53,7 +49,6 @@
 		AF0000000000000000000006 /* Date+Fasting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Fasting.swift"; sourceTree = "<group>"; };
 		AF0000000000000000000007 /* TimeInterval+Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TimeInterval+Formatting.swift"; sourceTree = "<group>"; };
 		AF0000000000000000000008 /* Color+Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Theme.swift"; sourceTree = "<group>"; };
-		AF0000000000000000000009 /* HealthKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
 		AF000000000000000000000A /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
 		AF000000000000000000000B /* TimerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerViewModel.swift; sourceTree = "<group>"; };
 		AF000000000000000000000C /* HistoryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryViewModel.swift; sourceTree = "<group>"; };
@@ -61,7 +56,6 @@
 		AF000000000000000000000E /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		AF000000000000000000000F /* OnboardingWelcomePage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingWelcomePage.swift; sourceTree = "<group>"; };
 		AF0000000000000000000010 /* OnboardingGoalPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingGoalPage.swift; sourceTree = "<group>"; };
-		AF0000000000000000000011 /* OnboardingHealthPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingHealthPage.swift; sourceTree = "<group>"; };
 		AF0000000000000000000012 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		AF0000000000000000000013 /* TimerRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerRingView.swift; sourceTree = "<group>"; };
 		AF0000000000000000000014 /* StageCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StageCardView.swift; sourceTree = "<group>"; };
@@ -74,10 +68,8 @@
 		AF000000000000000000001B /* DurationChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DurationChartView.swift; sourceTree = "<group>"; };
 		AF000000000000000000001C /* FastingStreakView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingStreakView.swift; sourceTree = "<group>"; };
 		AF000000000000000000001D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		AF000000000000000000001E /* HealthKitSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitSettingsView.swift; sourceTree = "<group>"; };
 		AF000000000000000000001F /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		AF0000000000000000000020 /* SwiftData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftData.framework; path = System/Library/Frameworks/SwiftData.framework; sourceTree = SDKROOT; };
-		AF0000000000000000000021 /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
 		AF0000000000000000000022 /* Charts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Charts.framework; path = System/Library/Frameworks/Charts.framework; sourceTree = SDKROOT; };
 		AF0000000000000000000023 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
 		AF0000000000000000000024 /* IFTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IFTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -91,7 +83,6 @@
 			files = (
 				BF000000000000000000001F /* SwiftUI.framework in Frameworks */,
 				BF0000000000000000000020 /* SwiftData.framework in Frameworks */,
-				BF0000000000000000000021 /* HealthKit.framework in Frameworks */,
 				BF0000000000000000000022 /* Charts.framework in Frameworks */,
 				BF0000000000000000000023 /* UserNotifications.framework in Frameworks */,
 			);
@@ -147,7 +138,6 @@
 		D00000000000000000000005 /* Managers */ = {
 			isa = PBXGroup;
 			children = (
-				AF0000000000000000000009 /* HealthKitManager.swift */,
 				AF000000000000000000000A /* NotificationManager.swift */,
 			);
 			path = Managers;
@@ -181,7 +171,6 @@
 				AF000000000000000000000E /* OnboardingView.swift */,
 				AF000000000000000000000F /* OnboardingWelcomePage.swift */,
 				AF0000000000000000000010 /* OnboardingGoalPage.swift */,
-				AF0000000000000000000011 /* OnboardingHealthPage.swift */,
 			);
 			path = Onboarding;
 			sourceTree = "<group>";
@@ -222,7 +211,6 @@
 			isa = PBXGroup;
 			children = (
 				AF000000000000000000001D /* SettingsView.swift */,
-				AF000000000000000000001E /* HealthKitSettingsView.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -232,7 +220,6 @@
 			children = (
 				AF000000000000000000001F /* SwiftUI.framework */,
 				AF0000000000000000000020 /* SwiftData.framework */,
-				AF0000000000000000000021 /* HealthKit.framework */,
 				AF0000000000000000000022 /* Charts.framework */,
 				AF0000000000000000000023 /* UserNotifications.framework */,
 			);
@@ -323,7 +310,6 @@
 				BF0000000000000000000006 /* Date+Fasting.swift in Sources */,
 				BF0000000000000000000007 /* TimeInterval+Formatting.swift in Sources */,
 				BF0000000000000000000008 /* Color+Theme.swift in Sources */,
-				BF0000000000000000000009 /* HealthKitManager.swift in Sources */,
 				BF000000000000000000000A /* NotificationManager.swift in Sources */,
 				BF000000000000000000000B /* TimerViewModel.swift in Sources */,
 				BF000000000000000000000C /* HistoryViewModel.swift in Sources */,
@@ -331,7 +317,6 @@
 				BF000000000000000000000E /* OnboardingView.swift in Sources */,
 				BF000000000000000000000F /* OnboardingWelcomePage.swift in Sources */,
 				BF0000000000000000000010 /* OnboardingGoalPage.swift in Sources */,
-				BF0000000000000000000011 /* OnboardingHealthPage.swift in Sources */,
 				BF0000000000000000000012 /* HomeView.swift in Sources */,
 				BF0000000000000000000013 /* TimerRingView.swift in Sources */,
 				BF0000000000000000000014 /* StageCardView.swift in Sources */,
@@ -344,7 +329,6 @@
 				BF000000000000000000001B /* DurationChartView.swift in Sources */,
 				BF000000000000000000001C /* FastingStreakView.swift in Sources */,
 				BF000000000000000000001D /* SettingsView.swift in Sources */,
-				BF000000000000000000001E /* HealthKitSettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -562,7 +546,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
 	};
 	rootObject = E00000000000000000000002 /* Project object */;
 }

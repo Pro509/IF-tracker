@@ -88,11 +88,13 @@ struct DurationChartView: View {
             RuleMark(y: .value("Target", targetHours))
                 .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
                 .foregroundStyle(Color.white.opacity(0.35))
-                .annotation(position: .leading, alignment: .trailing) {
-                    Text("\(Int(targetHours))h")
-                        .font(.system(size: 10, weight: .medium))
-                        .foregroundStyle(.white.opacity(0.5))
-                        .padding(.trailing, 2)
+                .annotation(position: .overlay, alignment: .center) {
+                    Text("\(Int(targetHours))h goal")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(.white.opacity(0.6))
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(.ultraThinMaterial, in: Capsule())
                 }
         }
         .chartXAxis {

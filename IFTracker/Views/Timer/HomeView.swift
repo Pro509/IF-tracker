@@ -37,9 +37,7 @@ struct HomeView: View {
         return "Last fast: \(durationStr) · \(ago)"
     }
 
-    // MARK: - Animated gradient background
-
-    @State private var animateGradient: Bool = false
+    // MARK: - Background gradient
 
     private var backgroundColors: [Color] {
         if timerVM.activeSession != nil {
@@ -62,18 +60,14 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                // Animated background
+                // Background gradient — static endpoints to avoid zoom
                 LinearGradient(
                     colors: backgroundColors,
-                    startPoint: animateGradient ? .topLeading : .topTrailing,
-                    endPoint: animateGradient ? .bottomTrailing : .bottomLeading
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
                 )
                 .ignoresSafeArea()
-                .animation(
-                    .easeInOut(duration: 3.0).repeatForever(autoreverses: true),
-                    value: animateGradient
-                )
-                .animation(.easeInOut(duration: 0.8), value: timerVM.activeSession?.id)
+                .animation(.easeInOut(duration: 0.8), value: timerVM.currentStage.id)
 
                 // Content
                 if timerVM.activeSession != nil {
@@ -116,9 +110,7 @@ struct HomeView: View {
                 )
             }
         }
-        .onAppear {
-            animateGradient = true
-        }
+
     }
 
     // MARK: - Idle state
@@ -199,7 +191,10 @@ struct HomeView: View {
             // Stage card
             StageCardView(
                 stage: timerVM.currentStage,
-                nextStageIn: nextStageInString()
+                nextStageIn: nextStageInString(),
+                fastStartDate: timerVM.activeSession?.startDate ?? .now,
+                elapsedHours: timerVM.elapsedHours,
+                targetDuration: timerVM.activeSession?.targetDuration ?? defaultDuration
             )
             .padding(.horizontal, 24)
 

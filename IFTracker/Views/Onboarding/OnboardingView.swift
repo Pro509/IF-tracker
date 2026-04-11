@@ -19,7 +19,7 @@ struct OnboardingView: View {
     @State private var currentPage: Int = 0
     /// Target duration in seconds. Default: 16 hours.
     @State private var targetDuration: TimeInterval = 16 * 3600
-    @State private var healthKitConnected: Bool = false
+
 
     // MARK: - Body
 
@@ -48,15 +48,10 @@ struct OnboardingView: View {
                     selectedDuration: $targetDuration,
                     onNext: { duration in
                         targetDuration = duration
-                        withAnimation { currentPage = 2 }
+                        completeOnboarding()
                     }
                 )
                 .tag(1)
-
-                OnboardingHealthPage(onComplete: {
-                    completeOnboarding()
-                })
-                .tag(2)
             }
             .tabViewStyle(.page)
             .indexViewStyle(.page(backgroundDisplayMode: .always))

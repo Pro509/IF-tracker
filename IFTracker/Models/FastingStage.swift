@@ -25,7 +25,7 @@ struct FastingStage: Identifiable, Equatable {
             icon: "fork.knife",
             shortDescription: "Your body is processing food",
             detailDescription: "Your body uses glucose from your last meal as primary fuel. Insulin is elevated, signalling cells to absorb glucose from the bloodstream. The liver stores excess glucose as glycogen. Digestion is active and energy is abundant, but fat oxidation is minimal while insulin remains high.",
-            gradientColors: ["gray", "gray"]
+            gradientColors: ["blue", "indigo"]
         ),
         FastingStage(
             id: 1,

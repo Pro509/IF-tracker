@@ -19,10 +19,6 @@ struct AnalyticsView: View {
 
     @State private var viewModel = AnalyticsViewModel()
 
-    // MARK: - HealthKit weight samples
-
-    @State private var weightSamples: [(date: Date, kg: Double)] = []
-
     // MARK: - Computed
 
     private var settings: UserSettings? { allSettings.first }
@@ -50,10 +46,6 @@ struct AnalyticsView: View {
         }
         guard !ranged.isEmpty else { return 0 }
         return ranged.reduce(0) { $0 + $1.duration } / Double(ranged.count)
-    }
-
-    private var hkAuthorized: Bool {
-        HealthKitManager.shared.isAuthorized
     }
 
     // MARK: - Body
@@ -96,16 +88,6 @@ struct AnalyticsView: View {
                         totalCount: totalSessions
                     )
 
-                    // ── Health correlation (HealthKit only) ───────────
-                    if hkAuthorized && !weightSamples.isEmpty {
-                        HealthCorrelationCard(
-                            data: viewModel.correlationData(
-                                sessions: sessions,
-                                weights: weightSamples
-                            )
-                        )
-                    }
-
                     Spacer().frame(height: 24)
                 }
                 .padding(.horizontal, 18)
@@ -115,20 +97,10 @@ struct AnalyticsView: View {
             .navigationBarTitleDisplayMode(.large)
             .scrollContentBackground(.hidden)
             .background(Color.appBackground.ignoresSafeArea())
-            .task {
-                await loadWeightSamples()
-            }
+
         }
     }
 
-    // MARK: - Data loading
-
-    private func loadWeightSamples() async {
-        guard hkAuthorized else { return }
-        let cutoff = Date.now.addingTimeInterval(-90 * 86400)
-        let samples = await HealthKitManager.shared.fetchWeightSamples(from: cutoff, to: .now)
-        weightSamples = samples
-    }
 }
 
 // MARK: - Quick stat card
@@ -223,6 +195,8 @@ private struct CompletionRateCard: View {
                         color: .white.opacity(0.5)
                     )
                 }
+
+                Spacer(minLength: 0)
             }
         }
         .padding(20)
@@ -254,74 +228,6 @@ private struct CompletionStatRow: View {
     }
 }
 
-// MARK: - Health correlation card
-
-private struct HealthCorrelationCard: View {
-    let data: [(date: Date, weight: Double, fasted: Bool)]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Label("Weight vs Fasting", systemImage: "scalemass.fill")
-                .font(.system(size: 16, weight: .bold))
-                .foregroundStyle(.white)
-
-            Chart(0..<data.count, id: \.self) { idx in
-                let point = data[idx]
-                PointMark(
-                    x: .value("Date", point.date),
-                    y: .value("kg", point.weight)
-                )
-                .foregroundStyle(point.fasted ? Color.appPurple : Color.orange.opacity(0.7))
-                .symbolSize(40)
-
-                LineMark(
-                    x: .value("Date", point.date),
-                    y: .value("kg", point.weight)
-                )
-                .interpolationMethod(.catmullRom)
-                .foregroundStyle(Color.white.opacity(0.15))
-                .lineStyle(StrokeStyle(lineWidth: 1.5))
-            }
-            .chartXAxis {
-                AxisMarks(values: .stride(by: .week)) { _ in
-                    AxisValueLabel(format: .dateTime.month(.abbreviated).day())
-                        .foregroundStyle(Color.white.opacity(0.4))
-                        .font(.system(size: 10))
-                }
-            }
-            .chartYAxis {
-                AxisMarks { value in
-                    AxisValueLabel {
-                        if let kg = value.as(Double.self) {
-                            Text(String(format: "%.0f", kg))
-                                .font(.system(size: 10))
-                                .foregroundStyle(Color.white.opacity(0.4))
-                        }
-                    }
-                }
-            }
-            .frame(height: 160)
-
-            // Legend
-            HStack(spacing: 16) {
-                HStack(spacing: 5) {
-                    Circle().fill(Color.appPurple).frame(width: 8, height: 8)
-                    Text("Fasting day").font(.system(size: 11)).foregroundStyle(.white.opacity(0.45))
-                }
-                HStack(spacing: 5) {
-                    Circle().fill(Color.orange.opacity(0.7)).frame(width: 8, height: 8)
-                    Text("Non-fasting day").font(.system(size: 11)).foregroundStyle(.white.opacity(0.45))
-                }
-            }
-        }
-        .padding(20)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .stroke(Color.white.opacity(0.08), lineWidth: 1)
-        )
-    }
-}
 
 // MARK: - Preview
 

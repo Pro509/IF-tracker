@@ -15,9 +15,6 @@ final class UserSettings {
     /// The default fasting target chosen by the user (seconds). Default = 16 hours.
     var defaultTargetDuration: TimeInterval
 
-    /// Whether HealthKit integration is enabled by the user.
-    var healthKitEnabled: Bool
-
     /// Hour (0–23) at which the daily evening reminder fires.
     var eveningReminderHour: Int
 
@@ -55,7 +52,6 @@ final class UserSettings {
 
     init(
         defaultTargetDuration: TimeInterval = 16 * 3600,
-        healthKitEnabled: Bool = true,
         eveningReminderHour: Int = 20,
         eveningReminderMinute: Int = 0,
         eveningReminderEnabled: Bool = false,
@@ -69,7 +65,6 @@ final class UserSettings {
         createdAt: Date = .now
     ) {
         self.defaultTargetDuration = defaultTargetDuration
-        self.healthKitEnabled = healthKitEnabled
         self.eveningReminderHour = eveningReminderHour
         self.eveningReminderMinute = eveningReminderMinute
         self.eveningReminderEnabled = eveningReminderEnabled

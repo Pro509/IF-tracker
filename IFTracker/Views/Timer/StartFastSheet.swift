@@ -159,7 +159,7 @@ struct StartFastSheet: View {
                             Spacer()
                             Image(systemName: "flag.checkered")
                                 .font(.system(size: 28))
-                                .foregroundStyle(.appPurple)
+                                .foregroundStyle(Color.appPurple)
                         }
                     }
                 }

@@ -9,7 +9,7 @@
 import Foundation
 import SwiftData
 
-@Observable
+@MainActor @Observable
 final class TimerViewModel {
 
     // MARK: - Active session
@@ -114,23 +114,12 @@ final class TimerViewModel {
         )
     }
 
-    /// Ends the active fast, snapshots HealthKit data, and persists the result.
+    /// Ends the active fast and persists the result.
     func endFast(context: ModelContext) async {
         guard let session = activeSession else { return }
 
-        let endTime = Date.now
-        session.endDate = endTime
+        session.endDate = Date.now
         session.wasCompleted = elapsedSeconds >= session.targetDuration
-
-        // Snapshot HealthKit data in the background before saving.
-        let hkManager = HealthKitManager.shared
-        if hkManager.isAvailable && hkManager.isAuthorized {
-            async let weightTask = hkManager.fetchLatestWeight()
-            async let sleepTask  = hkManager.fetchSleepHours(for: endTime)
-            let (weight, sleep) = await (weightTask, sleepTask)
-            session.weightAtEnd     = weight
-            session.sleepHoursNight = sleep
-        }
 
         do {
             try context.save()
@@ -138,7 +127,6 @@ final class TimerViewModel {
             // Revert end so the session stays "active" and the user can retry.
             session.endDate      = nil
             session.wasCompleted = false
-            session.weightAtEnd  = nil
             return
         }
 
@@ -213,9 +201,4 @@ final class TimerViewModel {
         timer = nil
     }
 
-    // MARK: - Cleanup
-
-    deinit {
-        stopTimer()
-    }
 }

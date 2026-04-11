@@ -134,22 +134,6 @@ struct SettingsView: View {
                 }
             }
 
-            // ── Health ─────────────────────────────────────────────────
-            Section("Health") {
-                NavigationLink {
-                    HealthKitSettingsView(settings: settings)
-                } label: {
-                    HStack {
-                        Label("Apple Health", systemImage: "heart.fill")
-                            .foregroundStyle(.red)
-                        Spacer()
-                        Text(HealthKitManager.shared.isAuthorized ? "Connected" : "Not Connected")
-                            .font(.system(size: 13))
-                            .foregroundStyle(.secondary)
-                    }
-                }
-            }
-
             // ── Data ───────────────────────────────────────────────────
             Section("Data") {
                 // Export CSV
@@ -164,7 +148,7 @@ struct SettingsView: View {
                         Label("Export History as CSV", systemImage: "square.and.arrow.up")
                     }
                 } else {
-                    Label("Export History as CSV", systemImage: "square.and.arrow.up")
+                    Label("Export Fasting History as CSV", systemImage: "square.and.arrow.up")
                         .foregroundStyle(.secondary)
                         .disabled(true)
                 }
@@ -173,7 +157,7 @@ struct SettingsView: View {
                 Button(role: .destructive) {
                     showDeleteAllConfirm = true
                 } label: {
-                    Label("Delete All History", systemImage: "trash.fill")
+                    Label("Delete Fasting History", systemImage: "trash.fill").foregroundStyle(Color.red)
                 }
                 .confirmationDialog(
                     "Delete all fasting history?",
@@ -197,18 +181,10 @@ struct SettingsView: View {
                     Text(appVersion)
                         .foregroundStyle(.secondary)
                 }
-
-                HStack {
-                    Text("Minimum iOS")
-                    Spacer()
-                    Text("iOS 26")
-                        .foregroundStyle(.secondary)
-                }
-
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Privacy")
                         .font(.system(size: 14, weight: .semibold))
-                    Text("IF Tracker stores all data on your device using SwiftData. Health data is read from Apple Health but never transmitted off your device. No analytics, no accounts.")
+                    Text("IF Tracker stores all data on your device. Your data is your right 🔐")
                         .font(.system(size: 12))
                         .foregroundStyle(.secondary)
                         .lineSpacing(3)
