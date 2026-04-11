@@ -265,7 +265,7 @@ private struct HealthCorrelationCard: View {
                 .font(.system(size: 16, weight: .bold))
                 .foregroundStyle(.white)
 
-            Chart(data.indices, id: \.self) { idx in
+            Chart(0..<data.count, id: \.self) { idx in
                 let point = data[idx]
                 PointMark(
                     x: .value("Date", point.date),
@@ -346,7 +346,7 @@ private struct HealthCorrelationCard: View {
         container.mainContext.insert(session)
     }
 
-    return AnalyticsView()
+    AnalyticsView()
         .modelContainer(container)
         .preferredColorScheme(.dark)
 }

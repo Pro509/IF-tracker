@@ -316,7 +316,7 @@ private struct ToastView: View {
         container.mainContext.insert(session)
     }
 
-    return SettingsView()
+    SettingsView()
         .modelContainer(container)
         .preferredColorScheme(.dark)
 }

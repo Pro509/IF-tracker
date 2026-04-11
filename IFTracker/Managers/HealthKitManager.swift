@@ -13,7 +13,7 @@ final class HealthKitManager {
 
     // MARK: - Shared instance
 
-    static let shared = HealthKitManager()
+    nonisolated(unsafe) static let shared = HealthKitManager()
 
     // MARK: - Observable state
 
